@@ -1,21 +1,23 @@
 # EnergyFlip
 
-Intégration EnergyFlip pour Gladys Assistant.
+Suivi EnergyFlip (ex-Huisbaasje) : consommation d'électricité et de gaz, puissance instantanée. Service cloud, disponible partout où l'application EnergyFlip fonctionne.
 
 ## Installation
 
 1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
 2. Cherchez **EnergyFlip** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Saisissez l'identifiant (e-mail) et le mot de passe de votre compte EnergyFlip, puis enregistrez. **Tester la connexion** les vérifie. Facultatif : l'intervalle de rafraîchissement (60 s minimum) et le seuil de forte puissance en watts (0 désactive).
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Lancez la découverte et créez l'appareil **EnergyFlip**. Il expose la puissance électrique instantanée (W), l'électricité du jour et du mois (kWh) et le gaz du jour et du mois (m³, sans unité dans Gladys). Les valeurs viennent du cloud EnergyFlip ; la mesure en direct est en kW et affichée en W.
 
-## Aide
+## Scènes et tableaux de bord
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-energyflip/issues).
+- **Déclencheur « Forte puissance »** : se déclenche une fois à chaque dépassement du seuil configuré (variable : power, en W).
+- **Action « Rafraîchir les données EnergyFlip »** : lit le cloud immédiatement ; sorties : power_w, electricity_today_kwh, gas_today_m3.
+- **Widget « Énergie »** : puissance en direct, électricité et gaz du jour, état du cloud et bouton de rafraîchissement.
