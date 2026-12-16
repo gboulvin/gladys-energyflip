@@ -1,21 +1,23 @@
 # EnergyFlip
 
-Integración de EnergyFlip para Gladys Assistant.
+EnergyFlip (antes Huisbaasje): consumo de electricidad y gas, y potencia instantánea. Servicio en la nube, disponible donde funcione la app EnergyFlip.
 
 ## Instalación
 
 1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **EnergyFlip** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+2. Busque **EnergyFlip** y pulse **Instalar**.
+3. Espere a que arranque el contenedor.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Introduzca el usuario (correo) y la contraseña de su cuenta EnergyFlip y guarde. **Probar la conexión** los comprueba. Opcional: intervalo de actualización (mínimo 60 s) y umbral de potencia alta en vatios (0 lo desactiva).
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+Lance el descubrimiento y cree el dispositivo **EnergyFlip**. Expone la potencia eléctrica instantánea (W), la electricidad de hoy y del mes (kWh) y el gas de hoy y del mes (m³, sin unidad en Gladys). Los valores vienen de la nube EnergyFlip; la lectura en vivo llega en kW y se muestra en W.
 
-## Ayuda
+## Escenas y paneles
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-energyflip/issues).
+- **Disparador « Potencia alta »**: se dispara una vez cada vez que la potencia supera el umbral configurado (variable: power, en W).
+- **Acción « Actualizar datos de EnergyFlip »**: lee la nube ahora; salidas: power_w, electricity_today_kwh, gas_today_m3.
+- **Widget « Energía »**: potencia en vivo, luz y gas de hoy, estado de la nube y botón de actualizar.

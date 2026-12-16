@@ -4,176 +4,229 @@
   "name": "EnergyFlip",
   "description": {
     "en": "EnergyFlip (formerly Huisbaasje) consumption tracking: electricity, gas, instantaneous power",
-    "fr": "Intégration EnergyFlip pour Gladys Assistant.",
-    "de": "EnergyFlip-Integration für Gladys Assistant.",
-    "es": "Integración de EnergyFlip para Gladys Assistant."
+    "fr": "Suivi EnergyFlip : consommation d'électricité, de gaz et puissance instantanée",
+    "de": "EnergyFlip: Strom-, Gasverbrauch und aktuelle Leistung in Gladys verfolgen",
+    "es": "EnergyFlip: consumo de electricidad, gas y potencia instantánea en Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-energyflip:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-energyflip/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account you use in the EnergyFlip app. The meter must be linked to it.",
+        "fr": "Connectez-vous avec le compte de l'application EnergyFlip. Le compteur doit y être lié.",
+        "de": "Melden Sie sich mit dem Konto der EnergyFlip-App an. Der Zähler muss damit verknüpft sein.",
+        "es": "Inicie sesión con la cuenta de la app EnergyFlip. El medidor debe estar vinculado."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "EnergyFlip account e-mail.",
+        "fr": "E-mail du compte EnergyFlip.",
+        "de": "E-Mail des EnergyFlip-Kontos.",
+        "es": "Correo de la cuenta EnergyFlip."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.com",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "power_alert_w",
+      "type": "number",
+      "label": {
+        "en": "High power threshold (W)",
+        "fr": "Seuil de forte puissance (W)",
+        "de": "Schwelle hohe Leistung (W)",
+        "es": "Umbral de potencia alta (W)"
+      },
+      "description": {
+        "en": "Power that fires the \"High power\" scene trigger. 0 disables it.",
+        "fr": "Puissance qui déclenche « Forte puissance » dans les scènes. 0 désactive.",
+        "de": "Leistung, die den Szenen-Auslöser « Hohe Leistung » auslöst. 0 deaktiviert.",
+        "es": "Potencia que dispara « Potencia alta » en escenas. 0 lo desactiva."
+      },
+      "required": false,
+      "default": 5000,
+      "min": 0,
+      "max": 100000
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "high_power",
+      "label": {
+        "en": "High power",
+        "fr": "Forte puissance",
+        "de": "Hohe Leistung",
+        "es": "Potencia alta"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The electricity power went above the configured threshold.",
+        "fr": "La puissance électrique a dépassé le seuil configuré.",
+        "de": "Die Stromleistung hat die eingestellte Schwelle überschritten.",
+        "es": "La potencia eléctrica superó el umbral configurado."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Medidor"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "power",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_data",
+      "label": {
+        "en": "Refresh EnergyFlip data",
+        "fr": "Rafraîchir les données EnergyFlip",
+        "de": "EnergyFlip-Daten aktualisieren",
+        "es": "Actualizar datos de EnergyFlip"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the cloud now and return the current values.",
+        "fr": "Lit le cloud maintenant et renvoie les valeurs actuelles.",
+        "de": "Liest die Cloud jetzt und liefert die aktuellen Werte.",
+        "es": "Lee la nube ahora y devuelve los valores actuales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "power_w",
+          "type": "number",
+          "label": {
+            "en": "Power (W)",
+            "fr": "Puissance (W)",
+            "de": "Leistung (W)",
+            "es": "Potencia (W)"
+          }
+        },
+        {
+          "key": "electricity_today_kwh",
+          "type": "number",
+          "label": {
+            "en": "Electricity today (kWh)",
+            "fr": "Électricité du jour (kWh)",
+            "de": "Strom heute (kWh)",
+            "es": "Electricidad hoy (kWh)"
+          }
+        },
+        {
+          "key": "gas_today_m3",
+          "type": "number",
+          "label": {
+            "en": "Gas today (m³)",
+            "fr": "Gaz du jour (m³)",
+            "de": "Gas heute (m³)",
+            "es": "Gas hoy (m³)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "energy_status",
+      "label": {
+        "en": "Energy",
+        "fr": "Énergie",
+        "de": "Energie",
+        "es": "Energía"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live power, today's electricity and gas, with a refresh button.",
+        "fr": "Puissance en direct, électricité et gaz du jour, bouton de rafraîchissement.",
+        "de": "Aktuelle Leistung, Strom und Gas heute, mit Aktualisieren-Knopf.",
+        "es": "Potencia en vivo, luz y gas de hoy, con botón de actualizar."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
   ]
 }
