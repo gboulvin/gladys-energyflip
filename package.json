@@ -1,6 +1,6 @@
 {
   "name": "gladys-energyflip",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "EnergyFlip (Huisbaasje) integration for Gladys Assistant: electricity, gas and instantaneous power.",
   "type": "module",
